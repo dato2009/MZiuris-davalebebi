@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import type { Band } from "../../Types/Band";
 
@@ -6,22 +7,21 @@ type BandCardProps = {
 };
 
 export default function BandCard({ item }: BandCardProps) {
-  return (
-    <View style={styles.card}>
-      <Text style={styles.title}>{item.title}</Text>
-
-      <Text style={styles.description}>{item.description}</Text>
-
-      <TouchableOpacity
-        style={styles.button}
-        activeOpacity={0.7}
-        onPress={() =>
-          Alert.alert(item.title, `Your selected band is ${item.title}!`)
-        }
-      >
-        <Text style={styles.buttonText}>Select Band</Text>
-      </TouchableOpacity>
-    </View>
+  return createElement(
+    View,
+    { style: styles.card },
+    createElement(Text, { style: styles.title }, item.title),
+    createElement(Text, { style: styles.description }, item.description),
+    createElement(
+      TouchableOpacity,
+      {
+        style: styles.button,
+        activeOpacity: 0.7,
+        onPress: () =>
+          Alert.alert(item.title, `Your selected band is ${item.title}!`),
+      },
+      createElement(Text, { style: styles.buttonText }, "Select Band"),
+    ),
   );
 }
 

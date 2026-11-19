@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
 
 export type Todo = {
   userId: number;
@@ -10,24 +10,27 @@ export type Todo = {
 
 type TodoCardProps = {
   item: Todo;
+  onPress: () => void;
 };
 
-export default function TodoCard({ item }: TodoCardProps) {
+export default function TodoCard({ item, onPress }: TodoCardProps) {
   return (
-    <View style={styles.card}>
-      <Text style={styles.id}>Todo #{item.id}</Text>
+    <Pressable onPress={onPress} style={({ pressed }) => pressed && styles.pressed}>
+      <View style={styles.card}>
+        <Text style={styles.id}>Todo #{item.id}</Text>
 
-      <Text style={styles.title}>{item.title}</Text>
+        <Text style={styles.title}>{item.title}</Text>
 
-      <Text
-        style={[
-          styles.status,
-          item.completed ? styles.completed : styles.pending,
-        ]}
-      >
-        {item.completed ? 'Completed ' : 'Not completed'}
-      </Text>
-    </View>
+        <Text
+          style={[
+            styles.status,
+            item.completed ? styles.completed : styles.pending,
+          ]}
+        >
+          {item.completed ? 'Completed' : 'Not completed'}
+        </Text>
+      </View>
+    </Pressable>
   );
 }
 
@@ -39,6 +42,9 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: '#444',
+  },
+  pressed: {
+    opacity: 0.7,
   },
   id: {
     color: '#aaa',
