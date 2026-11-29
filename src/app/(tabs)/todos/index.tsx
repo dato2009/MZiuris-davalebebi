@@ -9,19 +9,9 @@ import {
 import { router } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 
-import TodoCard, { type Todo } from '../../../components/TodoCard';
+import TodoCard from '../../../components/TodoCard';
 
-async function fetchTodos(): Promise<Todo[]> {
-  const response = await fetch(
-    'https://jsonplaceholder.typicode.com/todos'
-  );
-
-  if (!response.ok) {
-    throw new Error('Failed to fetch todos');
-  }
-
-  return response.json();
-}
+import { fetchTodos } from '../../../api/client';
 
 export default function TodosScreen() {
   const {

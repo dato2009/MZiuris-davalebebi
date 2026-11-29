@@ -1,25 +1,9 @@
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View, TextInput, Switch, Button } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
-import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
-type Todo = {
-  userId: number;
-  id: number;
-  title: string;
-  completed: boolean;
-};
-
-async function fetchTodo(id: string): Promise<Todo> {
-  const response = await fetch(
-    `https://jsonplaceholder.typicode.com/todos/${id}`
-  );
-
-  if (!response.ok) {
-    throw new Error('Failed to fetch todo');
-  }
-
-  return response.json();
-}
+import { fetchTodo, updateTodo } from '../../../api/client';
 
 export default function TodoDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -32,6 +16,19 @@ export default function TodoDetailsScreen() {
     queryKey: ['todo', id],
     queryFn: () => fetchTodo(id),
     enabled: Boolean(id),
+  });
+
+  const client = useQueryClient();
+  const [editing, setEditing] = useState(false);
+  const [title, setTitle] = useState('');
+  const [completed, setCompleted] = useState(false);
+  const mutation = useMutation({
+    mutationFn: () => updateTodo(id, { title, completed }),
+    onSuccess: (updated) => {
+      client.setQueryData(['todo', id], updated);
+      client.invalidateQueries({ queryKey: ['todos'] });
+      setEditing(false);
+    },
   });
 
   if (isLoading) {
@@ -72,6 +69,17 @@ export default function TodoDetailsScreen() {
           {todo.completed ? 'Completed' : 'Not completed'}
         </Text>
       </View>
+      {editing ? (
+        <View style={styles.infoCard}>
+          <Text style={styles.label}>Title</Text>
+          <TextInput style={{ color: '#fff', borderWidth: 1, borderColor: '#777', padding: 10 }} value={title} onChangeText={setTitle} editable={!mutation.isPending} />
+          <Text style={styles.label}>Completed</Text>
+          <Switch value={completed} onValueChange={setCompleted} disabled={mutation.isPending} />
+          {mutation.isError && <Text style={styles.text}>Could not save. Try again.</Text>}
+          <Button title={mutation.isPending ? 'Saving...' : 'Save'} disabled={!title.trim() || mutation.isPending} onPress={() => mutation.mutate()} />
+          <Button title="Cancel" disabled={mutation.isPending} onPress={() => setEditing(false)} />
+        </View>
+      ) : <Button title="Edit Todo" onPress={() => { mutation.reset(); setTitle(todo.title); setCompleted(todo.completed); setEditing(true); }} />}
     </View>
   );
 }

@@ -8,12 +8,16 @@ export default function SignInScreen() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
-  function handleSignIn() {
-    if (!signIn(username, password)) {
-      setError('Incorrect username or password');
-    } else {
-      setError('');
-    }
+  const [busy, setBusy] = useState(false);
+  async function handleSignIn() {
+    if (busy) return;
+    setBusy(true);
+    setError('');
+    try {
+      if (!(await signIn(username, password))) setError('Incorrect username or password');
+    } catch {
+      setError('Cannot connect to backend. Check the server.');
+    } finally { setBusy(false); }
   }
 
   return (
@@ -24,8 +28,7 @@ export default function SignInScreen() {
         <TextInput style={styles.input} placeholder="Username" placeholderTextColor="#999" value={username} onChangeText={setUsername} autoCapitalize="none" autoCorrect={false} accessibilityLabel="Username" />
         <TextInput style={styles.input} placeholder="Password" placeholderTextColor="#999" value={password} onChangeText={setPassword} secureTextEntry accessibilityLabel="Password" onSubmitEditing={handleSignIn} />
         {error ? <Text style={styles.error}>{error}</Text> : null}
-        <Pressable onPress={handleSignIn} style={styles.button}><Text style={styles.buttonText}>Sign In</Text></Pressable>
-        <Text style={styles.hint}>Demo credentials: admin / 1234</Text>
+        <Pressable disabled={busy} onPress={handleSignIn} style={styles.button}><Text style={styles.buttonText}>{busy ? 'Signing in...' : 'Sign In'}</Text></Pressable>
       </View>
     </KeyboardAvoidingView>
   );
