@@ -77,6 +77,7 @@ export default function TodoDetailsScreen() {
           <Switch value={completed} onValueChange={setCompleted} disabled={mutation.isPending} />
           {mutation.isError && <Text style={styles.text}>Could not save. Try again.</Text>}
           <Button title={mutation.isPending ? 'Saving...' : 'Save'} disabled={!title.trim() || mutation.isPending} onPress={() => mutation.mutate()} />
+          <Text style={{ color: '#fff', textAlign: 'center', marginVertical: 10 }}>or</Text>
           <Button title="Cancel" disabled={mutation.isPending} onPress={() => setEditing(false)} />
         </View>
       ) : <Button title="Edit Todo" onPress={() => { mutation.reset(); setTitle(todo.title); setCompleted(todo.completed); setEditing(true); }} />}

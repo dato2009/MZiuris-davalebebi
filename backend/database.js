@@ -1,5 +1,14 @@
-const { DatabaseSync } = require('node:sqlite');
-const path = require('node:path');
-const db = new DatabaseSync(process.env.DB_PATH || path.join(__dirname, 'data.sqlite'));
+import { DatabaseSync } from 'node:sqlite';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const db = new DatabaseSync(
+    process.env.DB_PATH || path.join(__dirname, 'data.sqlite')
+);
+
 db.exec('PRAGMA foreign_keys = ON');
-module.exports = db;
+
+export default db;
