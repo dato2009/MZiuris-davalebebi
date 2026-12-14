@@ -9,9 +9,9 @@ import {
   Text,
   TouchableOpacity,
 } from "react-native";
-import type { Band } from "../../Types/Band";
-import BandForm from "../components/BandForm";
-import BandList from "../components/BandList";
+import type { Band } from "../../../Types/Band";
+import BandForm from "../../components/BandForm";
+import BandList from "../../components/BandList";
 
 export default function Index() {
   const [bands, setBands] = useState<Band[]>([]);
@@ -35,7 +35,7 @@ export default function Index() {
     <SafeAreaView style={styles.container}>
       <Text style={styles.header}>My Favorite Bands 🎸</Text>
       <TouchableOpacity
-        onPress={() => router.push("/todos")}
+        onPress={() => router.push("/(tabs)/todos")}
         style={{
           backgroundColor: "#b91c1c",
           padding: 15,

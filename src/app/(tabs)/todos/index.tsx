@@ -6,21 +6,12 @@ import {
   StyleSheet,
   ActivityIndicator,
 } from 'react-native';
+import { router } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 
-import TodoCard, { Todo } from '../components/TodoCard';
+import TodoCard from '../../../components/TodoCard';
 
-async function fetchTodos() {
-  const response = await fetch(
-    'https://jsonplaceholder.typicode.com/todos'
-  );
-
-  if (!response.ok) {
-    throw new Error('Failed to fetch todos');
-  }
-
-  return response.json();
-}
+import { fetchTodos } from '../../../api/client';
 
 export default function TodosScreen() {
   const {
@@ -45,9 +36,7 @@ export default function TodosScreen() {
   if (isError) {
     return (
       <View style={styles.center}>
-        <Text style={styles.message}>
-          Failed to load todos.
-        </Text>
+        <Text style={styles.message}>Failed to load todos.</Text>
         <Text style={styles.retry} onPress={() => refetch()}>
           Tap here to try again
         </Text>
@@ -60,8 +49,18 @@ export default function TodosScreen() {
       <Text style={styles.header}>Todo List</Text>
 
       <FlatList
-        data={todos}
-        renderItem={({ item }) => <TodoCard item={item} />}
+        data={todos ?? []}
+        renderItem={({ item }) => (
+          <TodoCard
+            item={item}
+            onPress={() =>
+              router.push({
+                pathname: '/(tabs)/todos/[id]',
+                params: { id: item.id.toString() },
+              })
+            }
+          />
+        )}
         keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={styles.list}
       />
