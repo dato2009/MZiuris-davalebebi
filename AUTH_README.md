@@ -1,13 +1,13 @@
-# Mock Sign In assignment
+# Sign In
 
-This copy is based on the project ZIP available in this chat, not a live clone of the latest GitHub branch.
+This project copy includes an existing SQLite account:
 
 - Username: `admin`
 - Password: `1234`
 - Sign Out: top-right of the Home screen
-- `src/context/AuthContext.tsx` stores in-memory mock authentication state
+- `src/context/AuthContext.tsx` stores the authenticated user and JWT in memory
 - `src/app/sign-in.tsx` is the sign-in screen
-- `src/app/_layout.tsx` uses Expo Router `Stack.Protected` to block unauthenticated access to the tabs (including nested Todo routes)
-- The existing `(tabs)/todos/[id].tsx` dynamic route and UI remain unchanged
+- `src/app/_layout.tsx` uses Expo Router `Stack.Protected` for navigation access
+- The backend verifies JWTs on all todo routes and restricts todos to their owner
 
-Run `npm install` and `npx expo start -c`. Authentication resets when the app restarts. This is a UI demo, not production security.
+Set a secure `JWT_SECRET` in the root `.env` using `.env.example`, then run `npm run backend` and `npx expo start -c`. Authentication resets when the app restarts, so sign in again.

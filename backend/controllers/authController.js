@@ -1,13 +1,17 @@
 
 import { scryptSync, timingSafeEqual } from 'node:crypto';
 import { findUserByUsername } from '../models/userModel.js';
+import { createAuthToken } from '../utils/jwt.js';
 
 export function signIn(req, res) {
     const { username, password } = req.body ?? {};
 
     if (
         typeof username !== 'string' ||
+        !username.trim() ||
+        username.length > 128 ||
         typeof password !== 'string' ||
+        !password ||
         password.length > 1024
     ) {
         return res.status(400).json({
@@ -15,12 +19,12 @@ export function signIn(req, res) {
         });
     }
 
-    const user = findUserByUsername(username);
+    const user = findUserByUsername(username.trim());
 
     if (
         !user ||
         !timingSafeEqual(
-            ssscryptSync(paword, user.salt, 64),
+            scryptSync(password, user.salt, 64),
             Buffer.from(user.password_hash, 'hex')
         )
     ) {
@@ -30,11 +34,14 @@ export function signIn(req, res) {
         });
     }
 
+    const safeUser = {
+        id: user.id,
+        username: user.username
+    };
+
     return res.status(200).json({
         success: true,
-        user: {
-            id: user.id,
-            username: user.username
-        }
+        token: createAuthToken(safeUser),
+        user: safeUser
     });
 }

@@ -1,12 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 
-export type Todo = {
-  userId: number;
-  id: number;
-  title: string;
-  completed: boolean;
-};
+import type { Todo } from '../api/client';
 
 type TodoCardProps = {
   item: Todo;

@@ -1,9 +1,14 @@
 
+import './config.js';
+
 import express from 'express';
 import cors from 'cors';
 
+import { getJwtSecret } from './config.js';
 import authRoutes from './routes/authRoutes.js';
 import todoRoutes from './routes/todoRoutes.js';
+
+getJwtSecret();
 
 const app = express();
 

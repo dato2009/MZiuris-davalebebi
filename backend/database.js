@@ -1,3 +1,5 @@
+import './config.js';
+
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -5,6 +5,7 @@
   "dependencies": {
     "@expo/ui": "~57.0.24",
     "@tanstack/react-query": "^5.104.5",
+    "axios": "^1.22.0",
     "cors": "^2.8.6",
     "expo": "~57.0.29",
     "expo-constants": "~57.0.22",
@@ -33,6 +34,8 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~57.0.2",
     "typescript": "~6.0.3"
   },
   "scripts": {
